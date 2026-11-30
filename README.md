@@ -15,7 +15,7 @@
 
 ## 📖 概要
 
-**TermAddIn_Telnet** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **Telnet (RFC 854) / Raw TCP ソケット通信専用エクステンション（機能ドメイン単一 DLL）** です。
+**TermAddIn_Telnet** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **Telnet (RFC 854) / Raw TCP ソケット通信専用エクステンション（機能ドメイン単一 DLL・IPv4 / IPv6 デュアルスタック標準対応）** です。
 
 ネットワーク機器（ルーター、L2/L3 スイッチ、ファイアウォール）、Linux / UNIX サーバー、組込みネットワークボード、Ethernet 接続型電子計測器や各種スマートデバイスとの対話的コマンド制御・設定自動バックアップ・ログ収集を Excel ワークシート上から完全自動化します。
 
@@ -49,11 +49,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Telnet_Open`** | `Telnet_Open` | 設定された接続先ホスト（IP/ポート）へ TCP/Telnet 接続を開設 | [詳細説明](./Manual/Telnet/Telnet_Open.Md) |
+| **`Telnet_Open`** | `Telnet_Open, "[HostIp]", "[Port]", "[TimeoutMs]"` | 設定された接続先ホスト（IP/ポート）へ TCP/Telnet 接続を開設（0〜3 引数） | [詳細説明](./Manual/Telnet/Telnet_Open.Md) |
 | **`Telnet_Close`** | `Telnet_Close` | オープン中の Telnet/TCP セッションを安全に切断・リソース解放 | [詳細説明](./Manual/Telnet/Telnet_Close.Md) |
 | **`Telnet_Mode`** | `Telnet_Mode, "[TxDelimiter]", "[DataMode]", "[NvtFilter]"` | 送信改行、データモード（ASCII/BIN）、NVT フィルタ（ON/OFF）の動的変更 | [詳細説明](./Manual/Telnet/Telnet_Mode.Md) |
 | **`Telnet_Send`** | `Telnet_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](./Manual/Telnet/Telnet_Send.Md) |
-| **`Telnet_SendFile`** | `Telnet_SendFile, "<ファイルパス>", "[行間ウェイトms]"` | 外部テキストファイル（コンフィグ等）を行単位で順次送信 | [詳細説明](./Manual/Telnet/Telnet_SendFile.Md) |
+| **`Telnet_SendFile`** | `Telnet_SendFile, "<ファイルパス>", "[行間待機/ウェイトms]", "[送信前エラークリア]"` | 外部テキストファイル（コンフィグ等）を行単位で順次送信（1〜3 引数） | [詳細説明](./Manual/Telnet/Telnet_SendFile.Md) |
 | **`Telnet_WaitPrompt`** | `Telnet_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](./Manual/Telnet/Telnet_WaitPrompt.Md) |
 
 ---
@@ -66,7 +66,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須アドイン** | [TermAddIn](https://github.com/Monaca-App/TermAddIn) (Excel VSTO アドイン) |
 | **ランタイム** | .NET Framework 4.8 / Visual Studio 2010 Tools for Office Runtime |
-| **インターフェース** | Ethernet (10BASE-T / 100BASE-TX / 1000BASE-T), Wi-Fi 等の TCP/IP ネットワーク回線 |
+| **インターフェース** | Ethernet (10BASE-T / 100BASE-TX / 1000BASE-T), Wi-Fi 等の TCP/IP ネットワーク回線（IPv4 / IPv6 デュアルスタック対応：`::1`, `[::1]`, `fe80::1%12` 等） |
 | **対応プロトコル** | Telnet (RFC 854), Raw TCP ソケット |
 | **対象機器** | ネットワーク機器（ルーター、スイッチ）、Linux/UNIX サーバー、組込みボード、LAN 対応計測器 |
 
@@ -129,10 +129,13 @@ Excel シート上での典型的な Telnet ログイン・コマンド実行シ
 ,SEQUENCE, 130, Exit
 ```
 
-### 同梱サンプルマクロ・AI自動生成プロンプト集
-Telnet / Raw TCP ソケット通信の全 6 コマンド（接続モード・NVT フィルタ設定、ログイン認証、エコー除去データ抽出、任意コマンド送受信、外部スクリプト一括送信、切断）に対応した動作確認用マクロスクリプト（CSV）および AI 自動生成プロンプトが **`Sample/Telnet/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Telnet\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+### 同梱サンプル資材（マクロ・Excel ブック・TermEmulator プロファイル・スクリプト・AI自動生成プロンプト）
+Telnet / Raw TCP ソケット通信の全 6 コマンド（接続モード・NVT フィルタ設定、ログイン認証、エコー除去データ抽出、任意コマンド送受信、外部スクリプト一括送信、切断）に対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想機器プロファイル（`.temu.xml`）、初期化スクリプト、および AI 自動生成プロンプトが **`Sample/Telnet/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Telnet\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 * **[`Sample/Telnet/Telnet.csv`](./Sample/Telnet/Telnet.csv)**: Telnet / TCP ソケット対話通信制御 汎用マクロスクリプトサンプル
+* **[`Sample/Telnet/Telnet.xlsx`](./Sample/Telnet/Telnet.xlsx)**: Telnet / TCP ソケット対話通信 実行用 Excel サンプルブック（`Sheet1`＋`使い方`）
+* **[`Sample/Telnet/Telnet.temu.xml`](./Sample/Telnet/Telnet.temu.xml)**: Telnet サーバー `TermEmulator` 仮想機器プロファイル（`127.0.0.1:2323`）
+* **[`Sample/Telnet/scripts/device_setup.txt`](./Sample/Telnet/scripts/device_setup.txt)**: `TELNET_SCRIPT_SEND`（`Telnet_SendFile`）用 初期化コマンドスクリプトサンプル
 * **[`Sample/Telnet/Telnet_prompt.md`](./Sample/Telnet/Telnet_prompt.md)**: Telnet / TCP ソケット通信用マクロスクリプト AI 自動生成プロンプト
 
 ---
@@ -151,7 +154,7 @@ Telnet / Raw TCP ソケット通信の全 6 コマンド（接続モード・NVT
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,000** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=telnet) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_Telnet.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_Telnet.License`（設定ファイル `Setting.xml` と同階層）
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_Telnet.License`（デスクトップ上の `Monaca` フォルダ内の `License` フォルダへ配置。フォルダが無い場合は新規作成してください。従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識されます）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---

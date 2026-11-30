@@ -10,15 +10,15 @@
 ## 📚 1. 参照ドキュメントおよび準拠規格
 
 1. **システム文法・構文規約（最優先遵守）**
-   * `Manual/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
+   * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（Telnet 専用コマンドセットおよび共通基盤）**
-   * `Manual/TermAddIn/Telnet/Telnet_Mode.Md`（送信デリミタ・受信データモード・NVT IAC フィルタ設定）
-   * `Manual/TermAddIn/Telnet/Telnet_Open.Md` / `Manual/TermAddIn/Telnet/Telnet_Close.Md`（Telnet / TCP ソケット接続・切断）
-   * `Manual/TermAddIn/Telnet/Telnet_Send.Md`（コマンド文字列送信・改行指定・エラー確認付き送信）
-   * `Manual/TermAddIn/Telnet/Telnet_SendFile.Md`（外部スクリプト・コンフィグファイル逐次送信）
-   * `Manual/TermAddIn/Telnet/Telnet_WaitPrompt.Md`（ログイン／シェルプロンプト非同期待機・タイムアウト分岐）
-   * `Manual/Core/Work/Time_Stamp.Md` / `Manual/Core/Work/Skip_Line.Md` / `Manual/Core/Work/Get_Line.Md` / `Manual/Core/Work/Set_Data.Md`（タイムスタンプ制御・エコー行スキップ・行抽出・受信バッファ吸出）
-   * `Manual/Core/Sequence/Judge.Md` / `Manual/Core/Sequence/Jump.Md` / `Manual/Core/Param/Exit.Md`（比較判定・ジャンプ・終了制御）
+   * `Manual/Apr/TermAddIn/Telnet/Telnet_Mode.Md`（送信デリミタ・受信データモード・NVT IAC フィルタ設定）
+   * `Manual/Apr/TermAddIn/Telnet/Telnet_Open.Md` / `Manual/Apr/TermAddIn/Telnet/Telnet_Close.Md`（Telnet / TCP ソケット接続・切断）
+   * `Manual/Apr/TermAddIn/Telnet/Telnet_Send.Md`（コマンド文字列送信・改行指定・エラー確認付き送信）
+   * `Manual/Apr/TermAddIn/Telnet/Telnet_SendFile.Md`（外部スクリプト・コンフィグファイル逐次送信）
+   * `Manual/Apr/TermAddIn/Telnet/Telnet_WaitPrompt.Md`（ログイン／シェルプロンプト非同期待機・タイムアウト分岐）
+   * `Manual/Apr/Core/Work/Time_Stamp.Md` / `Manual/Apr/Core/Work/Skip_Line.Md` / `Manual/Apr/Core/Work/Get_Line.Md` / `Manual/Apr/Core/Work/Set_Data.Md`（タイムスタンプ制御・エコー行スキップ・行抽出・受信バッファ吸出）
+   * `Manual/Apr/Core/Sequence/Judge.Md` / `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Param/Exit.Md`（比較判定・ジャンプ・終了制御）
 3. **対象通信仕様（実機エンジン `TermAnalysis.Telnet` ランタイム引数規約）**
    * 制御対象: ルーター・L2/L3スイッチ、Linux / UNIX サーバー、組込みネットワークボード、Ethernet (SCPI Raw TCP) 対応電子計測器
    * 通信モード・接続条件設定:
@@ -41,9 +41,9 @@
 
 2. **Telnet / TCP 接続条件および動作モードの完全機能別パラメータ分離と `List` 選択化（最重要仕様）**
    * 接続先情報やプロトコル制御オプションを固定リテラルとして埋め込まず、機能要素ごとに分離して `PARAM` 定義してください。また、 **送信改行コード・受信データモード・NVT制御フィルタ・認証モード・待機オプションなど、取り得る文字列が決まっている項目は必ず `List` 型で定義** し、Excel シートのドロップダウンから選択できるようにしてください。
-     * **接続先ホスト/IPアドレス (`HOST_IP`)**: 接続先 IP アドレスまたはホスト名（`Text`, `"192.168.1.10"`）
-     * **接続先ポート番号 (`PORT_NO`)**: TCP ポート番号（`Text`, `"23"`。Raw TCP SCPI 計測器等では `"5025"` 等に変更可能）
-     * **接続タイムアウト (`CONN_TIMEOUT`)**: TCP 接続確立タイムアウトミリ秒（`Text`, `"5000"`）
+     * **接続先IP (`HOST_IP`)**: `List`, 初期値 `""`, 代表値 `"127.0.0.1"`, `"192.168.0.10"`, `"192.168.1.10"`, `"::1"`（IPv6 ループバック `"::1"` / `"[::1]"` やリンクローカル `"fe80::1%12"` にも透過対応）
+     * **ポート番号 (`PORT_NO`)**: `List`, 初期値 `""`, 代表値 `"23"`, `"2323"`, `"5025"`（Raw TCP SCPI 計測器等では `"5025"` 等に変更可能）
+     * **接続タイムアウト (`CONN_TIMEOUT`)**: `List`, 初期値 `""`, 代表値 `"3000"`, `"5000"`, `"10000"`
      * **送信改行コード (`TX_DELIM`)**: 送信終端デリミタ（`List`, 初期値 `"TXCRLF"`, 追加選択肢 `"TXCR"`, `"NON"`）
      * **受信データモード (`DATA_MODE`)**: 受信バッファ解釈モード（`List`, 初期値 `"ASCII"`, 追加選択肢 `"BIN"`）
      * **NVT制御フィルタ (`NVT_FILTER`)**: Telnet IAC (`0xFF`) ネゴシエーション処理有無（`List`, 初期値 `"ON"`, 追加選択肢 `"OFF"`）
@@ -54,7 +54,9 @@
 
 4. **PARAM 定義における命名規則および「表示名」「初期値」の省略完全禁止**
    * 書式: `,PARAM, [パラメータキー], [データ型], [表示名], [初期値], [追加選択肢...]`
-   * データ型は `Text`, `List`, `Range`, `Value`（または `Number`）, `Label`, `Work` の6種類のみ使用可能です。
+   * データ型は `Text`, `List`, `Range`, `Number`, `Label`, `Work` の6種類のみ使用可能です。
+   * **【制限事項】`List` 選択肢内のカンマ `,` 禁止と回避策**: Excel のデータ入力規則（リスト生成）の制限により、`,`（カンマ）を含む文字列を `List` パラメータの選択肢にしてはなりません。実コマンド引数等に `,` を含む候補を切り替える場合は、カンマを含まない **分かりやすい識別子（ラベル）のリスト** を定義し、シーケンス内の **`Judge` 分岐** によって実際のカンマ付き文字列を直接埋め込んで回避してください。
+   * **【必須規約】コマンド命名規則（重複エラー防止）**: Term は `COMMAND` 名単体でグローバル登録するため、複数スクリプト併用時の「コマンドが重複しています」エラーを防ぐ目的で、すべての `COMMAND` 名は必ず **`<プロトコル/機器略称>_<操作名>`** 形式で一意に命名してください（`INIT` / `CLOSE` / `PORT_OPEN` / `PORT_CLOSE` 等の汎用単体名は禁止。`Param_Set` / `Param_Add` / `Call` の対象コマンド名も完全一致させること）。
    * **いかなるデータ型であっても、第5フィールド（表示名）および第6フィールド（初期値）の省略は絶対禁止** です（4フィールド以下で記述すると `IndexOutOfRangeException` が発生します）。初期値が空の場合は必ず `""` を明記してください。
 
 5. **COMMAND ブロック配下での行末コメント禁止**
@@ -82,12 +84,12 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 
 以下の 6 つの独立した `COMMAND` ブロックを実装してください（`TermAnalysis.Telnet` の全 6 コマンドを網羅）。
 
-### ① 通信モード設定・Telnet/TCP接続オープン：`COMMAND, "PORT_OPEN"`
+### ① 通信モード設定・Telnet/TCP接続オープン：`COMMAND, "TELNET_PORT_OPEN"`
 * **目的**: Telnet 送信改行・データモード・NVT 制御フィルタを `List` パラメータから設定し、指定ホスト IP・ポート番号・接続タイムアウトで TCP/Telnet ソケットセッションを排他オープンする。
-* **パラメータ定義**:
-  * `HOST_IP` (`Text`, `"接続先ホスト/IPアドレス"`, `"192.168.1.10"`)
-  * `PORT_NO` (`Text`, `"接続先ポート番号"`, `"23"`)
-  * `CONN_TIMEOUT` (`Text`, `"接続タイムアウト(ms)"`, `"5000"`)
+* **パラメータ定義（接続系はプロパティ設定優先・先頭 `""` の `List` 選択式）**:
+  * `HOST_IP` (`List`, `"接続先IP"`, `""`, `"127.0.0.1"`, `"192.168.0.10"`, `"192.168.1.10"`, `"::1"`)
+  * `PORT_NO` (`List`, `"ポート番号"`, `""`, `"23"`, `"2323"`, `"5025"`)
+  * `CONN_TIMEOUT` (`List`, `"接続タイムアウト(ms)"`, `""`, `"3000"`, `"5000"`, `"10000"`)
   * `TX_DELIM` (`List`, `"送信改行コード"`, `"TXCRLF"`, `"TXCR"`, `"NON"`)
   * `DATA_MODE` (`List`, `"受信データモード"`, `"ASCII"`, `"BIN"`)
   * `NVT_FILTER` (`List`, `"NVT制御フィルタ(IAC)"`, `"ON"`, `"OFF"`)
@@ -96,14 +98,14 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   2. ステップ 20: `Telnet_Open, "$HOST_IP$", "$PORT_NO$", "$CONN_TIMEOUT$"`
   3. ステップ 30: `Exit`
 
-### ② リモートホスト認証・シェルプロンプト確立：`COMMAND, "LOGIN_AUTH", ON`
+### ② リモートホスト認証・シェルプロンプト確立：`COMMAND, "TELNET_LOGIN_AUTH", ON`
 * **目的**: 標準 Telnet サーバーのユーザー名／パスワード対話認証（`USER_PASS`）と、認証不要なコンソール・Raw TCP 機器のプロンプト確認のみ（`PROMPT_ONLY`）を `AUTH_MODE` で切り替え、シェルプロンプト（既定 `"#"`）の到着を確認する。
 * **パラメータ定義**:
   * `AUTH_MODE` (`List`, `"認証モード"`, `"USER_PASS"`, `"PROMPT_ONLY"`)
   * `LOGIN_PROMPT` (`Text`, `"ログインプロンプト"`, `"login:"`)
   * `USER_ID` (`Text`, `"ユーザー名"`, `"admin"`)
   * `PASS_PROMPT` (`Text`, `"パスワードプロンプト"`, `"Password:"`)
-  * `PASSWORD` (`Text`, `"パスワード(実行時指定)"`, `""`)
+  * `PASSWORD` (`Text`, `"パスワード"`, `"monaca"`)
   * `SHELL_PROMPT` (`Text`, `"シェルプロンプト"`, `"#"`)
   * `TIMEOUT_MS` (`Text`, `"待機タイムアウト(ms)"`, `"10000"`)
 * **シーケンス手順**:
@@ -116,7 +118,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   7. ステップ 70: `Exit`
   8. ステップ `#AUTH_ERR#`: `Exit`
 
-### ③ リモートコマンド実行・応答行データ抽出：`COMMAND, "STATUS_READ", "RESULT_DATA"`
+### ③ リモートコマンド実行・応答行データ抽出：`COMMAND, "TELNET_STATUS_READ", "RESULT_DATA"`
 * **目的**: タイムスタンプ自動付与を一時 OFF にした上で状態取得コマンド（既定 `"show version"`）を送信し、シェルプロンプト受信後にエコーバック行のスキップ（`ECHO_SKIP` が 1 以上の場合のみ `Skip_Line` 実行）および指定行抽出（`Get_Line`）を行って結果セル（`RESULT_DATA`）へ展開する。初回タイムアウト時は 1 回再送し、再タイムアウト時は `"ERROR_TIMEOUT"` を格納してタイムスタンプ設定を復帰する。
 * **パラメータ定義**:
   * `QUERY_CMD` (`Text`, `"状態取得コマンド"`, `"show version"`)
@@ -141,7 +143,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   13. ステップ 130: `Time_Stamp, "ON"`
   14. ステップ 140: `Exit`
 
-### ④ 任意コマンド送信・全応答ログ取得：`COMMAND, "CMD_EXEC", "RESULT_DATA"`
+### ④ 任意コマンド送信・全応答ログ取得：`COMMAND, "TELNET_CMD_EXEC", "RESULT_DATA"`
 * **目的**: 任意のリモートコマンド文字列（既定 `"uname -a"`）を指定の行末改行コード（`CRLF` / `CR` / `LF` / `NONE`）で送信し、シェルプロンプト待機後に受信リングバッファの応答ログ全文を `RESULT_DATA` へ格納する。
 * **パラメータ定義**:
   * `SEND_CMD` (`Text`, `"送信コマンド文字列"`, `"uname -a"`)
@@ -157,7 +159,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   5. ステップ `#EXEC_TIMEOUT#`: `Set_Data, "RESULT_DATA", "ERROR_TIMEOUT"`
   6. ステップ 60: `Exit`
 
-### ⑤ 外部コンフィグ・スクリプト一括送信：`COMMAND, "SCRIPT_SEND"`
+### ⑤ 外部コンフィグ・スクリプト一括送信：`COMMAND, "TELNET_SCRIPT_SEND"`
 * **目的**: 外部テキストファイルに記述されたコンフィグ・初期化コマンド群を `Telnet_SendFile` で逐次送信し、完了プロンプトおよび通信エラーフラグ（`COM_ERR_FLG`）を確認する。
 * **パラメータ定義**:
   * `FILE_PATH` (`Text`, `"送信スクリプトパス"`, `"./scripts/device_setup.txt"`)
@@ -173,7 +175,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   4. ステップ 40: `Judge, EQU, "$ERR_STATUS$", "CLR", #SCRIPT_END#`
   5. ステップ `#SCRIPT_END#`: `Exit`
 
-### ⑥ ログアウト送出・Telnetソケット切断：`COMMAND, "PORT_CLOSE"`
+### ⑥ ログアウト送出・Telnetソケット切断：`COMMAND, "TELNET_PORT_CLOSE"`
 * **目的**: 必要に応じてログアウトコマンド（既定 `"exit"`）を送出した上で、オープン中の Telnet / TCP ソケットセッションを安全に切断・解放する。
 * **パラメータ定義**:
   * `SEND_LOGOUT` (`List`, `"切断前ログアウト送信"`, `"OFF"`, `"ON"`)
@@ -194,6 +196,8 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 - [ ] `ECHO_SKIP` が `"0"` の場合に `Skip_Line, "0"` を呼び出さないよう、事前に `Judge, GT, "$ECHO_SKIP$", "0", #EXTRACT_RES#` で安全に分岐しているか？
 - [ ] すべての `TITLE`, `COMMAND` 行が行頭（第1フィールド）から始まっているか？
 - [ ] すべての `PARAM`, `SEQUENCE` 行が行頭カンマ（`,`）から始まっているか？
+- [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
+- [ ] 【命名規則】コマンド重複エラー防止のため、すべての `COMMAND` 名が `<プロトコル/機器略称>_<操作名>` 形式で一意に命名されているか（汎用単体名 `INIT` / `CLOSE` / `PORT_OPEN` 等を使用していないか）
 - [ ] すべての `PARAM` 行において、第5フィールド（表示名）および第6フィールド（初期値）が省略・欠落せずに明記されているか？
 - [ ] `COMMAND` ブロック配下の `PARAM` 行・`SEQUENCE` 行に行末コメント（`;`）が一切含まれていないか？
 - [ ] ファイル先頭ヘッダに正確な AI エンジン識別名（`; 生成AI: Antigravity (Gemini 4 Carbon (Medium))`）が記載され、ローカル絶対パスが含まれていないか？
@@ -210,5 +214,6 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 ## ⚙️ プロパティ設定優先およびパラメータ定義規約（必須）
 
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
-* **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"`）。
+* **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
+- [ ] **【タイムスタンプ標準対応】**: TELNET_STATUS_READ にて `TIMESTAMP_EN`（`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`）を定義し、`Time_Stamp, $TIMESTAMP_EN$` ➔ 送受信・`Get_Line` ➔ 終了時 `Time_Stamp, false` へ復帰すること。
