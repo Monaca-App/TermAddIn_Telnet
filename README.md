@@ -47,11 +47,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「TELNET」タブ** が表示されます。
 
-![TermAddIn_Telnet 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/Telnet/images/term_properties_telnet.svg)
+![TermAddIn_Telnet 通信設定画面](./Manual/Telnet/images/term_properties_telnet.svg)
 
 * **TELNET 接続設定**: 接続先ホスト / IP アドレス（IPv4 / IPv6 対応、ローカル検証時は `127.0.0.1` / `::1`）とポート番号（既定 `23`、`[標準 (23)]` ボタン付）を設定します。
 * **通信パラメータ設定 / 設定概要**: 接続タイムアウト（秒）、送信改行コード（`CRLF` / `CR` / `LF`）、ローカルエコー有効チェックを設定し、下部の設定概要で最終接続先を確認して `[OK]` で保存します。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Telnet アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Telnet アドイン取扱説明書](./Manual/Telnet/Telnet取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（全 6 コマンド）
@@ -60,12 +60,12 @@ TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Telnet_Open`** | `Telnet_Open, "[HostIp]", "[Port]", "[TimeoutMs]"` | 設定された接続先ホスト（IP/ポート）へ TCP/Telnet 接続を開設（0〜3 引数） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_Open.Md) |
-| **`Telnet_Close`** | `Telnet_Close` | オープン中の Telnet/TCP セッションを安全に切断・リソース解放 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_Close.Md) |
-| **`Telnet_Mode`** | `Telnet_Mode, "[TxDelimiter]", "[DataMode]", "[NvtFilter]"` | 送信改行、データモード（ASCII/BIN）、NVT フィルタ（ON/OFF）の動的変更 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_Mode.Md) |
-| **`Telnet_Send`** | `Telnet_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_Send.Md) |
-| **`Telnet_SendFile`** | `Telnet_SendFile, "<ファイルパス>", "[行間待機/ウェイトms]", "[送信前エラークリア]"` | 外部テキストファイル（コンフィグ等）を行単位で順次送信（1〜3 引数） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_SendFile.Md) |
-| **`Telnet_WaitPrompt`** | `Telnet_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet_WaitPrompt.Md) |
+| **`Telnet_Open`** | `Telnet_Open, "[HostIp]", "[Port]", "[TimeoutMs]"` | 設定された接続先ホスト（IP/ポート）へ TCP/Telnet 接続を開設（0〜3 引数） | [詳細説明](./Manual/Telnet/Telnet_Open.Md) |
+| **`Telnet_Close`** | `Telnet_Close` | オープン中の Telnet/TCP セッションを安全に切断・リソース解放 | [詳細説明](./Manual/Telnet/Telnet_Close.Md) |
+| **`Telnet_Mode`** | `Telnet_Mode, "[TxDelimiter]", "[DataMode]", "[NvtFilter]"` | 送信改行、データモード（ASCII/BIN）、NVT フィルタ（ON/OFF）の動的変更 | [詳細説明](./Manual/Telnet/Telnet_Mode.Md) |
+| **`Telnet_Send`** | `Telnet_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](./Manual/Telnet/Telnet_Send.Md) |
+| **`Telnet_SendFile`** | `Telnet_SendFile, "<ファイルパス>", "[行間待機/ウェイトms]", "[送信前エラークリア]"` | 外部テキストファイル（コンフィグ等）を行単位で順次送信（1〜3 引数） | [詳細説明](./Manual/Telnet/Telnet_SendFile.Md) |
+| **`Telnet_WaitPrompt`** | `Telnet_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](./Manual/Telnet/Telnet_WaitPrompt.Md) |
 
 ---
 
