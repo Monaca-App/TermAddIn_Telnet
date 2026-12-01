@@ -1,7 +1,7 @@
 ﻿# Telnet（Telnet / TCP ソケット通信）アドイン取扱説明書
 
-👉 [← TermAddIn_Telnet 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_Telnet 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
@@ -29,7 +29,7 @@
 ### 対応する機能の概要
 **Telnet（Telnet / TCP ソケット通信）** アドインは、パソコンと外部機器を **LAN ケーブル（ネットワーク）** で繋ぎ、ログイン認証（`login:` / `Password:`）を伴う対話コマンドシェルや、汎用 TCP ソケット上の文字コマンド送受信・設定ファイル一括送信を行う通信機能です。
 ルータ・スイッチ・Linux 組込ボード・LAN 変換器付き機器などに対応します。
-※ LAN 計測器（SCPI / VXI-11 / HiSLIP 等）の専用制御には [LxiRaw](../LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](../LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md) アドインを使用してください。
+※ LAN 計測器（SCPI / VXI-11 / HiSLIP 等）の専用制御には [LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md) アドインを使用してください。
 
 ### 機能の実現方法
 * **RFC 854 Telnet NVT ＆ Raw TCP デュアルエンジン**: 標準 TCP ソケット上に Telnet 固有の制御コード（`IAC 0xFF` の `WILL/WONT/DO/DONT` オプション交渉）を自動応答・除去する NVT フィルタを搭載し、設定 1 つで標準 Telnet 機器にも生ソケット機器（NVT OFF）にも対応します。
