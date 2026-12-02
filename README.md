@@ -45,7 +45,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 ## 🖥️ GUI 画面の構成と操作方法
 
-TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「TELNET」タブ** が表示されます。
+TermAddIn メイン画面の **[通信モード(M)]** で **TELNET** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「TELNET」タブ** が表示されます。
 
 ![TermAddIn_Telnet 通信設定画面](./Manual/Telnet/images/term_properties_telnet.svg)
 
