@@ -119,28 +119,36 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
   8. ステップ `#AUTH_ERR#`: `Exit`
 
 ### ③ リモートコマンド実行・応答行データ抽出：`COMMAND, "TELNET_STATUS_READ", "RESULT_DATA"`
-* **目的**: タイムスタンプ自動付与を一時 OFF にした上で状態取得コマンド（既定 `"show version"`）を送信し、シェルプロンプト受信後にエコーバック行のスキップ（`ECHO_SKIP` が 1 以上の場合のみ `Skip_Line` 実行）および指定行抽出（`Get_Line`）を行って結果セル（`RESULT_DATA`）へ展開する。初回タイムアウト時は 1 回再送し、再タイムアウト時は `"ERROR_TIMEOUT"` を格納してタイムスタンプ設定を復帰する。
+* **目的**: `TIMESTAMP_EN` に応じてタイムスタンプ付加を制御した上で状態取得コマンド（既定 `"show version"`）を送信し、シェルプロンプト受信後にエコーバック行のスキップ（`ECHO_SKIP` が 1 以上の場合のみ `Skip_Line` 実行）および指定行抽出（`Get_Line`）を行って結果セル（`RESULT_DATA`）へ展開する（`TIMESTAMP_EN = true` 時は `_recBuf` / `param.RecData` のタイムスタンプを `Set_Data` で `"%s, %s"` へ抽出＋`Get_Line` 応答行を結合し、他拡張と同じ「日付, 時刻, 値」の 3 列形式で出力する）。初回タイムアウト時は 1 回再送し、再タイムアウト時は `"ERROR_TIMEOUT"` を格納して終了時に必ず `Time_Stamp, false` へ復帰する。
 * **パラメータ定義**:
   * `QUERY_CMD` (`Text`, `"状態取得コマンド"`, `"show version"`)
   * `SHELL_PROMPT` (`Text`, `"応答プロンプト"`, `"#"`)
   * `TIMEOUT_MS` (`Text`, `"待機タイムアウト(ms)"`, `"5000"`)
   * `ECHO_SKIP` (`List`, `"エコー行スキップ数"`, `"1"`, `"0"`, `"2"`)
   * `TARGET_LINE` (`Text`, `"抽出対象行番号"`, `"1"`)
+  * `TIMESTAMP_EN` (`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`)
+  * `TS_PREFIX` (`Work`, `"タイムスタンプ抽出"`, `""`)
+  * `RAW_VAL` (`Work`, `"応答行ワーク"`, `""`)
   * `RESULT_DATA` (`Range`, `"読出データ結果"`, `""`)
 * **シーケンス手順**:
-  1. ステップ 10: `Time_Stamp, "OFF"`
+  1. ステップ 10: `Time_Stamp, $TIMESTAMP_EN$`
   2. ステップ 20: `Telnet_Send, "$QUERY_CMD$"`
   3. ステップ 30: `Telnet_WaitPrompt, "$SHELL_PROMPT$", "$TIMEOUT_MS$", #RETRY_QUERY#`
   4. ステップ `#PARSE_RES#`: `Judge, GT, "$ECHO_SKIP$", "0", #EXTRACT_RES#`
   5. ステップ 50: `Skip_Line, "$ECHO_SKIP$"`
-  6. ステップ `#EXTRACT_RES#`: `Get_Line, "RESULT_DATA", "$TARGET_LINE$"`
-  7. ステップ 70: `Time_Stamp, "ON"`
-  8. ステップ 80: `Exit`
+  6. ステップ `#EXTRACT_RES#`: `Judge, EQU, "$TIMESTAMP_EN$", "true", #EXTRACT_NO_TS#`
+  7. ステップ 65: `Set_Data, "TS_PREFIX", "[ %s %s ] ", "%s, %s"`
+  8. ステップ 66: `Get_Line, "RAW_VAL", "$TARGET_LINE$"`
+  9. ステップ 67: `Set_Data, "RESULT_DATA", "$TS_PREFIX$, $RAW_VAL$"`
+  10. ステップ 68: `Jump, #END_READ#`
+  11. ステップ `#EXTRACT_NO_TS#`: `Get_Line, "RESULT_DATA", "$TARGET_LINE$"`
+  12. ステップ `#END_READ#`: `Time_Stamp, false`
+  13. ステップ 80: `Exit`
   9. ステップ `#RETRY_QUERY#`: `Telnet_Send, "$QUERY_CMD$"`
   10. ステップ 100: `Telnet_WaitPrompt, "$SHELL_PROMPT$", "$TIMEOUT_MS$", #QUERY_TIMEOUT#`
   11. ステップ 110: `Jump, #PARSE_RES#`
   12. ステップ `#QUERY_TIMEOUT#`: `Set_Data, "RESULT_DATA", "ERROR_TIMEOUT"`
-  13. ステップ 130: `Time_Stamp, "ON"`
+  13. ステップ 130: `Time_Stamp, false`
   14. ステップ 140: `Exit`
 
 ### ④ 任意コマンド送信・全応答ログ取得：`COMMAND, "TELNET_CMD_EXEC", "RESULT_DATA"`
@@ -217,3 +225,4 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
 * **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
+* **複数回サンプリング標準対応（`COUNT` / `INTERVAL`）**: 各測定・読出コマンドには `COUNT`（`List`, `"取得回数"`, `"1"`, `"5"`, `"10"`, `"20"`, `"50"`, `"100"`）、`INTERVAL`（`List`, `"サンプリング周期(ms)"`, `"100"`, `"50"`, `"200"`, `"500"`, `"1000"`, `"2000"`）、および `LOOP_CNT`（`Work`, `"ループカウンタ"`, `"0"`）を定義し、`Param_Set` / `Param_Add` / `Judge LT` / `Wait` / `Jump` ループで `Set_Data` 経由により `Range` 型結果セルへ複数行縦蓄積すること。
