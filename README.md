@@ -54,6 +54,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **TELNET** を選択�
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Telnet アドイン取扱説明書](./Manual/Telnet/Telnet取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（全 6 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
@@ -104,7 +105,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **TELNET** を選択�
 1. **Microsoft Excel** および **Term** をすべて終了します。
 2. ダウンロードした **`TermAddIn_Telnet_Setup.zip`** を展開し、 **`TermAnalysis.Telnet/`** フォルダ内の **`setup.exe`** （または **`TermAnalysis.Telnet.Setup.msi`** ）を実行します。
    * ※ 管理者権限（UAC 承認）が必要です。
-   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Telnet\` へ導入されます。
+   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\General\Telnet\` へ導入されます。
 3. インストール完了後、Excel（または `Term.exe`）を起動し、メイン画面の **`[通信モード]`** メニューから **`TELNET`** が選択できることを確認します。
 
 ### アンインストール手順
@@ -141,7 +142,7 @@ Excel シート上での典型的な Telnet ログイン・コマンド実行シ
 ```
 
 ### 同梱サンプル資材（マクロ・Excel ブック・TermEmulator プロファイル・スクリプト・AI自動生成プロンプト）
-Telnet / Raw TCP ソケット通信の全 6 コマンド（接続モード・NVT フィルタ設定、ログイン認証、エコー除去データ抽出、任意コマンド送受信、外部スクリプト一括送信、切断）に対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想機器プロファイル（`.temu.xml`）、初期化スクリプト、および AI 自動生成プロンプトが **`Sample/Telnet/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Telnet\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+Telnet / Raw TCP ソケット通信の全 6 コマンド（接続モード・NVT フィルタ設定、ログイン認証、エコー除去データ抽出、任意コマンド送受信、外部スクリプト一括送信、切断）に対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想機器プロファイル（`.temu.xml`）、初期化スクリプト、および AI 自動生成プロンプトが **`Sample/Telnet/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\General\Telnet\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 * **[`Sample/Telnet/Telnet.csv`](./Sample/Telnet/Telnet.csv)**: Telnet / TCP ソケット対話通信制御 汎用マクロスクリプトサンプル
 * **[`Sample/Telnet/Telnet.xlsx`](./Sample/Telnet/Telnet.xlsx)**: Telnet / TCP ソケット対話通信 実行用 Excel サンプルブック（`Sheet1`＋`使い方`）

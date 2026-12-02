@@ -12,11 +12,11 @@
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（Telnet 専用コマンドセットおよび共通基盤）**
-   * `Manual/Apr/TermAddIn/Telnet/Telnet_Mode.Md`（送信デリミタ・受信データモード・NVT IAC フィルタ設定）
-   * `Manual/Apr/TermAddIn/Telnet/Telnet_Open.Md` / `Manual/Apr/TermAddIn/Telnet/Telnet_Close.Md`（Telnet / TCP ソケット接続・切断）
-   * `Manual/Apr/TermAddIn/Telnet/Telnet_Send.Md`（コマンド文字列送信・改行指定・エラー確認付き送信）
-   * `Manual/Apr/TermAddIn/Telnet/Telnet_SendFile.Md`（外部スクリプト・コンフィグファイル逐次送信）
-   * `Manual/Apr/TermAddIn/Telnet/Telnet_WaitPrompt.Md`（ログイン／シェルプロンプト非同期待機・タイムアウト分岐）
+   * `Manual/Apr/TermAddIn/General/Telnet/Telnet_Mode.Md`（送信デリミタ・受信データモード・NVT IAC フィルタ設定）
+   * `Manual/Apr/TermAddIn/General/Telnet/Telnet_Open.Md` / `Manual/Apr/TermAddIn/General/Telnet/Telnet_Close.Md`（Telnet / TCP ソケット接続・切断）
+   * `Manual/Apr/TermAddIn/General/Telnet/Telnet_Send.Md`（コマンド文字列送信・改行指定・エラー確認付き送信）
+   * `Manual/Apr/TermAddIn/General/Telnet/Telnet_SendFile.Md`（外部スクリプト・コンフィグファイル逐次送信）
+   * `Manual/Apr/TermAddIn/General/Telnet/Telnet_WaitPrompt.Md`（ログイン／シェルプロンプト非同期待機・タイムアウト分岐）
    * `Manual/Apr/Core/Work/Time_Stamp.Md` / `Manual/Apr/Core/Work/Skip_Line.Md` / `Manual/Apr/Core/Work/Get_Line.Md` / `Manual/Apr/Core/Work/Set_Data.Md`（タイムスタンプ制御・エコー行スキップ・行抽出・受信バッファ吸出）
    * `Manual/Apr/Core/Sequence/Judge.Md` / `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Param/Exit.Md`（比較判定・ジャンプ・終了制御）
 3. **対象通信仕様（実機エンジン `TermAnalysis.Telnet` ランタイム引数規約）**
@@ -37,7 +37,7 @@
    * **表記言語**: 多言語化を意識した構成とし、スクリプト内のコメント、パラメータ表示名、メッセージ等は、特に指定がない限り **日本語をデフォルトとして記述・設定** してください。
    * **文字コード**: 生成する CSV ファイル（`Telnet.csv`）は、日本語 Excel での文字化け防止のため **Shift-JIS (CP932)** で保存してください。
    * **AI生成元の明記（他者再現性の保証）**: CSV ファイルの最先頭ヘッダコメント行（`;`）に、対象システム情報とともに **他者が同一条件で再現できるよう、実行環境（エージェント／IDE名）および自身のAIエンジン（モデル名・エディション／ティア）を正確に判別できる名称（例: `; 生成AI: Antigravity (Gemini 4 Carbon (Medium))`）** を必ず記述してください（エージェント名のみの記載や、推測・例示の丸写しによる不正確なモデル名の記載は厳禁）。
-   * **パス表記・機密情報保護**: ファイル内に開発環境固有のローカル絶対パスや個人名、および実運用パスワード等の機密文字列をハードコードすることは厳禁です（パスワード初期値は必ず空文字 `""` とし、実行時にシート上で指定する設計とすること）。
+   * **パス表記・機密情報保護**: ファイル内に開発環境固有のローカル絶対パスや個人名、および実運用パスワード等の機密文字列をハードコードすることは厳禁です（本番運用時のパスワード初期値は空文字 `""` を推奨。本サンプルでは同梱シミュレータ `Telnet.temu.xml` の既定値 `"monaca"` に合わせて設定すること）。
 
 2. **Telnet / TCP 接続条件および動作モードの完全機能別パラメータ分離と `List` 選択化（最重要仕様）**
    * 接続先情報やプロトコル制御オプションを固定リテラルとして埋め込まず、機能要素ごとに分離して `PARAM` 定義してください。また、 **送信改行コード・受信データモード・NVT制御フィルタ・認証モード・待機オプションなど、取り得る文字列が決まっている項目は必ず `List` 型で定義** し、Excel シートのドロップダウンから選択できるようにしてください。
@@ -192,7 +192,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 
 - [ ] 他通信ドメインのコマンド（`Com_*`, `Modbus_*`, `Melsec_*`, `Mc_*` 等）を一切使用せず、Telnet 用コマンドセット全 6 種（`Telnet_Mode`, `Telnet_Open`, `Telnet_Send`, `Telnet_SendFile`, `Telnet_WaitPrompt`, `Telnet_Close`）と共通基盤コマンドのみで完結しているか？
 - [ ] 接続条件・モード選択項目（`TX_DELIM`, `DATA_MODE`, `NVT_FILTER`, `AUTH_MODE`, `ECHO_SKIP`, `LINE_END`, `WAIT_OPTION`, `CLEAR_ERR`, `SEND_LOGOUT`）がすべて `List` 型でドロップダウン選択可能になっているか？
-- [ ] パスワード項目（`PASSWORD`）に固定の平文パスワードをハードコードせず、初期値が空文字 `""` に設定されているか？
+- [ ] パスワード項目（`PASSWORD`）は本番運用時に平文ハードコードを避ける設計とし、本サンプルでは同梱シミュレータ既定値 `"monaca"` と整合しているか？
 - [ ] `ECHO_SKIP` が `"0"` の場合に `Skip_Line, "0"` を呼び出さないよう、事前に `Judge, GT, "$ECHO_SKIP$", "0", #EXTRACT_RES#` で安全に分岐しているか？
 - [ ] すべての `TITLE`, `COMMAND` 行が行頭（第1フィールド）から始まっているか？
 - [ ] すべての `PARAM`, `SEQUENCE` 行が行頭カンマ（`,`）から始まっているか？
@@ -201,6 +201,7 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 - [ ] すべての `PARAM` 行において、第5フィールド（表示名）および第6フィールド（初期値）が省略・欠落せずに明記されているか？
 - [ ] `COMMAND` ブロック配下の `PARAM` 行・`SEQUENCE` 行に行末コメント（`;`）が一切含まれていないか？
 - [ ] ファイル先頭ヘッダに正確な AI エンジン識別名（`; 生成AI: Antigravity (Gemini 4 Carbon (Medium))`）が記載され、ローカル絶対パスが含まれていないか？
+- [ ] `TELNET_STATUS_READ` にて `TIMESTAMP_EN`（`false`/`true`）による `Time_Stamp, $TIMESTAMP_EN$` 制御と終了時 `Time_Stamp, false` 復帰が実装されているか？
 - [ ] 生成される CSV ファイルは Shift-JIS (CP932) + CRLF で保存される前提となっているか？
 
 ---
@@ -216,4 +217,3 @@ Telnet / TCPソケット対話通信制御システム向けとして、`TITLE` 
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
 * **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
-- [ ] **【タイムスタンプ標準対応】**: TELNET_STATUS_READ にて `TIMESTAMP_EN`（`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`）を定義し、`Time_Stamp, $TIMESTAMP_EN$` ➔ 送受信・`Get_Line` ➔ 終了時 `Time_Stamp, false` へ復帰すること。
